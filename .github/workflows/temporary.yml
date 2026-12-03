@@ -57,6 +57,5 @@ jobs:
             - Self-contained
             - Single-file executable
           files: |
-            artifacts/*.zip
-            artifacts/*setup.exe
+            artifacts/publish/SnapTack.exe
           overwrite_files: true
