@@ -127,12 +127,15 @@ public partial class SettingsWindow : Window
     /// <summary>言語コンボボックスに選択肢を並べ、現在の設定を選択状態にする。</summary>
     private void InitializeLanguageBox(AppLanguage current)
     {
-        // 言語名 (English / 日本語) は自言語表記のままにするため、リソース側でも翻訳していない
+        // 言語名 (English / 日本語 / 简体中文 / 繁體中文 / 粤语) は自言語表記のままにするため、リソース側でも翻訳していない
         (AppLanguage Value, string Text)[] items =
         [
             (AppLanguage.Auto, Strings.LanguageAutoText),
             (AppLanguage.English, Strings.LanguageEnglishText),
             (AppLanguage.Japanese, Strings.LanguageJapaneseText),
+            (AppLanguage.ChineseSimplified, Strings.LanguageChineseSimplifiedText),
+            (AppLanguage.ChineseTraditional, Strings.LanguageChineseTraditionalText),
+            (AppLanguage.Cantonese, Strings.LanguageCantoneseText),
         ];
 
         foreach (var (value, text) in items)

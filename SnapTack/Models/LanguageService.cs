@@ -34,6 +34,9 @@ public static class LanguageService
     {
         AppLanguage.English => new CultureInfo("en"),
         AppLanguage.Japanese => new CultureInfo("ja"),
+        AppLanguage.ChineseSimplified => new CultureInfo("zh-Hans"),
+        AppLanguage.ChineseTraditional => new CultureInfo("zh-Hant"),
+        AppLanguage.Cantonese => new CultureInfo("zh-HK"),
         // Auto は起動時の UI カルチャへ戻す。English/Japanese から Auto へ戻す場合に
         // 上書き済みの CurrentUICulture を参照しないよう、スナップショットを使う
         _ => startupUICulture,

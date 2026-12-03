@@ -63,6 +63,9 @@ internal static class Strings
     public static string LanguageAutoText => Get(nameof(LanguageAutoText));
     public static string LanguageEnglishText => Get(nameof(LanguageEnglishText));
     public static string LanguageJapaneseText => Get(nameof(LanguageJapaneseText));
+    public static string LanguageChineseSimplifiedText => Get(nameof(LanguageChineseSimplifiedText));
+    public static string LanguageChineseTraditionalText => Get(nameof(LanguageChineseTraditionalText));
+    public static string LanguageCantoneseText => Get(nameof(LanguageCantoneseText));
     public static string ScrapListHotkeyLabelText => Get(nameof(ScrapListHotkeyLabelText));
     public static string MaxScrapsLabelText => Get(nameof(MaxScrapsLabelText));
     public static string MaxTrashedScrapsLabelText => Get(nameof(MaxTrashedScrapsLabelText));

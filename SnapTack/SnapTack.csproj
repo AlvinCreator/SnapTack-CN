@@ -19,7 +19,7 @@
     <!-- 生成する衛星アセンブリを限定し、依存パッケージ由来の余分なロケールを持ち込まない。
          en は NeutralLanguage として本体アセンブリに埋まるため衛星は作られないが、
          中立リソースの取りこぼしを避けるため明示しておく -->
-    <SatelliteResourceLanguages>en;ja</SatelliteResourceLanguages>
+    <SatelliteResourceLanguages>en;ja;zh-Hans;zh-Hant;zh-HK</SatelliteResourceLanguages>
     <!-- single-file publish で衛星アセンブリ (ja\SnapTack.resources.dll) を exe に埋め込む。
          未指定だと ja フォルダが exe と別に出力され、exe 単体を配布するインストーラー
          (installer/SnapTack.iss は SnapTack.exe のみコピーする) で日本語表示が失われる -->

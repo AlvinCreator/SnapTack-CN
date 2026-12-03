@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    粵語 (zh-HK)。Strings.resx 是英语回退。
+  -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- ===== 托盤選單 (TrayIcon.cs) ===== -->
+  <data name="MenuCaptureTextFormat" xml:space="preserve">
+    <value>截圖\t{0}</value>
+    <comment>{0} = 快捷鍵顯示 (例如: Ctrl+Shift+Z)。製表符後為快捷鍵顯示</comment>
+  </data>
+  <data name="MenuSettingsText" xml:space="preserve">
+    <value>設定...</value>
+  </data>
+  <data name="MenuExitText" xml:space="preserve">
+    <value>退出(&amp;X)</value>
+  </data>
+
+  <!-- ===== 便利貼右鍵選單 (ScrapWindow.xaml.cs) ===== -->
+  <data name="MenuCopyText" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="MenuCopyGestureText" xml:space="preserve">
+    <value>Ctrl+C</value>
+  </data>
+  <data name="MenuStashText" xml:space="preserve">
+    <value>隱藏落列表</value>
+  </data>
+  <data name="MenuCloseText" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="MenuCloseGestureText" xml:space="preserve">
+    <value>中鍵點擊</value>
+  </data>
+  <data name="MenuSavePngText" xml:space="preserve">
+    <value>另存為...</value>
+    <comment>v1.6 で形式が PNG 固定でなくなったため文言を変更。キー名は互換のため据え置き</comment>
+  </data>
+  <data name="MenuSavePngGestureText" xml:space="preserve">
+    <value>Ctrl+S</value>
+  </data>
+  <data name="MenuQuickSaveText" xml:space="preserve">
+    <value>快速保存</value>
+  </data>
+  <data name="MenuQuickSaveGestureText" xml:space="preserve">
+    <value>Ctrl+Shift+S</value>
+  </data>
+  <data name="MenuPasteScrapText" xml:space="preserve">
+    <value>貼上作新便利貼</value>
+    <comment>便利貼的右鍵選單。托盤的 MenuPasteText 只有存取鍵不同</comment>
+  </data>
+  <data name="MenuPasteScrapGestureText" xml:space="preserve">
+    <value>Ctrl+V</value>
+  </data>
+  <data name="MenuOpacityText" xml:space="preserve">
+    <value>透明度</value>
+  </data>
+  <data name="MenuDiceText" xml:space="preserve">
+    <value>摺疊做方塊</value>
+  </data>
+  <data name="MenuRestoreText" xml:space="preserve">
+    <value>還原</value>
+  </data>
+  <data name="MenuDiceGestureText" xml:space="preserve">
+    <value>雙擊</value>
+  </data>
+  <data name="SaveFilterPng" xml:space="preserve">
+    <value>PNG 圖片 ({0})|{0}</value>
+    <comment>{0} = 萬用字元模式 (例如: *.png)</comment>
+  </data>
+  <data name="SaveFilterJpeg" xml:space="preserve">
+    <value>JPEG 圖片 ({0})|{0}</value>
+    <comment>{0} = 萬用字元模式 (例如: *.jpg;*.jpeg)</comment>
+  </data>
+  <data name="SaveFilterBmp" xml:space="preserve">
+    <value>BMP 圖片 ({0})|{0}</value>
+    <comment>{0} = 萬用字元模式 (例如: *.bmp)</comment>
+  </data>
+  <data name="ClipboardCopyFailedMessage" xml:space="preserve">
+    <value>複製到剪貼簿失敗。
+其他應用程式可能正在使用剪貼簿。</value>
+  </data>
+  <data name="SaveImageFailedMessage" xml:space="preserve">
+    <value>保存圖片文件失敗。
+請檢查目的資料夾嘅權限同剩餘空間。</value>
+  </data>
+
+  <!-- ===== 設定視窗 (SettingsWindow.xaml.cs) ===== -->
+  <data name="WindowTitle" xml:space="preserve">
+    <value>SnapTack 設定</value>
+  </data>
+  <data name="HotkeyLabelText" xml:space="preserve">
+    <value>截圖快捷鍵</value>
+  </data>
+  <data name="HotkeyHintText" xml:space="preserve">
+    <value>揀輸入框後按鍵修改。最少包含一個修飾鍵 (Ctrl / Shift / Alt / Win)。</value>
+  </data>
+  <data name="SaveButtonText" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="CancelButtonText" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="ModifierRequiredMessage" xml:space="preserve">
+    <value>最少包含一個修飾鍵 (Ctrl / Shift / Alt / Win)。</value>
+  </data>
+  <data name="HotkeyConflictMessage" xml:space="preserve">
+    <value>截圖同便利貼列表嘅快捷鍵唔好相同。</value>
+  </data>
+  <data name="LanguageLabelText" xml:space="preserve">
+    <value>語言</value>
+  </data>
+  <data name="LanguageAutoText" xml:space="preserve">
+    <value>自動 (跟隨系統)</value>
+  </data>
+  <data name="LanguageEnglishText" xml:space="preserve">
+    <value>English</value>
+    <comment>語言名保持原語言表記，因此不翻譯</comment>
+  </data>
+  <data name="LanguageJapaneseText" xml:space="preserve">
+    <value>日本語</value>
+    <comment>語言名保持原語言表記，因此不翻譯</comment>
+  </data>
+  <data name="LanguageChineseSimplifiedText" xml:space="preserve">
+    <value>簡體中文</value>
+    <comment>語言名保持原語言表記，因此不翻譯</comment>
+  </data>
+  <data name="LanguageChineseTraditionalText" xml:space="preserve">
+    <value>繁體中文</value>
+    <comment>語言名保持原語言表記，因此不翻譯</comment>
+  </data>
+  <data name="LanguageCantoneseText" xml:space="preserve">
+    <value>粵語</value>
+    <comment>語言名保持原語言表記，因此不翻譯</comment>
+  </data>
+  <data name="ScrapListHotkeyLabelText" xml:space="preserve">
+    <value>便利貼列表快捷鍵</value>
+  </data>
+  <data name="MaxScrapsLabelText" xml:space="preserve">
+    <value>最多保留便利貼數</value>
+  </data>
+  <data name="MaxTrashedScrapsLabelText" xml:space="preserve">
+    <value>垃圾箱最多保留數</value>
+  </data>
+  <data name="TrashRetentionLabelText" xml:space="preserve">
+    <value>自動清空垃圾箱 (日數, 0 = 永久保留)</value>
+  </data>
+  <data name="RestoreOnStartupText" xml:space="preserve">
+    <value>啟動時還原已釘住嘅便利貼</value>
+  </data>
+  <data name="SaveFormatLabelText" xml:space="preserve">
+    <value>保存格式</value>
+  </data>
+  <data name="JpegQualityLabelText" xml:space="preserve">
+    <value>JPEG 質素 (1-100)</value>
+  </data>
+  <data name="QuickSaveDirectoryLabelText" xml:space="preserve">
+    <value>快速保存資料夾 (留空 = 相簿)</value>
+  </data>
+  <data name="BrowseButtonText" xml:space="preserve">
+    <value>瀏覽...</value>
+  </data>
+  <data name="QuickSaveFolderDialogTitle" xml:space="preserve">
+    <value>揀快速保存資料夾</value>
+  </data>
+  <data name="CopyPathAfterSaveText" xml:space="preserve">
+    <value>保存後將文件路徑複製到剪貼簿</value>
+  </data>
+
+  <!-- ===== 應用程式整體錯誤 (App.xaml.cs) ===== -->
+  <data name="HotkeyRegisterFailedFormat" xml:space="preserve">
+    <value>註冊快捷鍵失敗 ({0})。
+可能同其他應用程式衝突。
+{1}</value>
+    <comment>{0} = 快捷鍵顯示 (例如: Ctrl+Shift+Z)、{1} = 替代方案提示文字</comment>
+  </data>
+  <data name="HotkeyFallbackCaptureText" xml:space="preserve">
+    <value>仲可以從托盤選單開始截圖。</value>
+  </data>
+  <data name="HotkeyFallbackScrapListText" xml:space="preserve">
+    <value>仲可以從托盤選單打開便利貼列表。</value>
+  </data>
+  <data name="CaptureFailedMessage" xml:space="preserve">
+    <value>螢幕截圖失敗。</value>
+  </data>
+  <data name="SettingsSaveFailedMessage" xml:space="preserve">
+    <value>保存設定文件失敗。下次啟動時會還原原設定。</value>
+  </data>
+
+  <!-- ===== 便利貼列表 (ScrapListWindow / TrayIcon) ===== -->
+  <data name="MenuScrapListText" xml:space="preserve">
+    <value>便利貼&amp;列表</value>
+    <comment>托盤選單。&amp; 是存取鍵</comment>
+  </data>
+  <data name="ScrapListTitle" xml:space="preserve">
+    <value>便利貼列表</value>
+  </data>
+  <data name="ScrapsTabText" xml:space="preserve">
+    <value>便利貼</value>
+  </data>
+  <data name="TrashTabText" xml:space="preserve">
+    <value>垃圾箱</value>
+  </data>
+  <data name="ScrapsEmptyText" xml:space="preserve">
+    <value>仲無便利貼。截圖添加一個嚟。</value>
+  </data>
+  <data name="TrashEmptyText" xml:space="preserve">
+    <value>垃圾箱係空嘅。</value>
+  </data>
+  <data name="ListMenuShowText" xml:space="preserve">
+    <value>顯示喺螢幕上</value>
+  </data>
+  <data name="ListMenuHideText" xml:space="preserve">
+    <value>從螢幕隱藏</value>
+  </data>
+  <data name="ListMenuTrashText" xml:space="preserve">
+    <value>移去垃圾箱</value>
+  </data>
+  <data name="ListMenuRestoreText" xml:space="preserve">
+    <value>還原</value>
+  </data>
+  <data name="ListMenuDeleteText" xml:space="preserve">
+    <value>永久刪除</value>
+  </data>
+  <data name="DeleteConfirmFormat" xml:space="preserve">
+    <value>永久刪除 {0} 個便利貼？呢個操作唔可撤銷。</value>
+    <comment>{0} = 揀取數量</comment>
+  </data>
+  <data name="StatePinnedText" xml:space="preserve">
+    <value>喺螢幕上</value>
+  </data>
+  <data name="StateStashedText" xml:space="preserve">
+    <value>已隱藏</value>
+  </data>
+  <data name="LayoutGridText" xml:space="preserve">
+    <value>網格</value>
+  </data>
+  <data name="LayoutListText" xml:space="preserve">
+    <value>列表</value>
+  </data>
+
+  <!-- ===== 便利貼建立方式嘅追加 (v1.6 / M19) ===== -->
+  <data name="MenuPasteText" xml:space="preserve">
+    <value>&amp;從剪貼簿貼上</value>
+    <comment>托盤選單。&amp; 是存取鍵</comment>
+  </data>
+  <data name="PasteFailedMessage" xml:space="preserve">
+    <value>無法從圖片文件建立便利貼。
+文件可能已損壞或格式唔支援。</value>
+  </data>
+  <data name="MenuScaleText" xml:space="preserve">
+    <value>縮放</value>
+  </data>
+  <data name="MenuRotateFlipText" xml:space="preserve">
+    <value>旋轉/翻轉</value>
+  </data>
+  <data name="MenuRotateRightText" xml:space="preserve">
+    <value>向右旋轉 90°</value>
+  </data>
+  <data name="MenuRotateRightGestureText" xml:space="preserve">
+    <value>R</value>
+  </data>
+  <data name="MenuRotateLeftText" xml:space="preserve">
+    <value>向左旋轉 90°</value>
+  </data>
+  <data name="MenuRotateLeftGestureText" xml:space="preserve">
+    <value>Shift+R</value>
+  </data>
+  <data name="MenuFlipHorizontalText" xml:space="preserve">
+    <value>水平翻轉</value>
+  </data>
+  <data name="MenuFlipVerticalText" xml:space="preserve">
+    <value>垂直翻轉</value>
+  </data>
+  <data name="MenuTrimText" xml:space="preserve">
+    <value>裁剪...</value>
+  </data>
+  <data name="MenuTrimGestureText" xml:space="preserve">
+    <value>T</value>
+  </data>
+  <data name="MenuResetEditText" xml:space="preserve">
+    <value>重設編輯</value>
+  </data>
+  <data name="TrimHintText" xml:space="preserve">
+    <value>拖曳揀取區域，Enter 確認，Esc 取消</value>
+  </data>
+</root>

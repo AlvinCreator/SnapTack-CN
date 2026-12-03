@@ -9,6 +9,12 @@ public enum AppLanguage
     Auto,
     English,
     Japanese,
+    /// <summary>简体中文</summary>
+    ChineseSimplified,
+    /// <summary>繁體中文</summary>
+    ChineseTraditional,
+    /// <summary>粤语</summary>
+    Cantonese,
 }
 
 /// <summary>スクラップリストの一覧レイアウト。</summary>

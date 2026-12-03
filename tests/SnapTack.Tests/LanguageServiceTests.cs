@@ -24,6 +24,24 @@ public class LanguageServiceTests
     }
 
     [Fact]
+    public void ChineseSimplifiedは简体中文カルチャになる()
+    {
+        Assert.Equal("zh-Hans", LanguageService.Resolve(AppLanguage.ChineseSimplified, StartupEnUs).Name);
+    }
+
+    [Fact]
+    public void ChineseTraditionalは繁體中文カルチャになる()
+    {
+        Assert.Equal("zh-Hant", LanguageService.Resolve(AppLanguage.ChineseTraditional, StartupEnUs).Name);
+    }
+
+    [Fact]
+    public void Cantonese是粤语カルチャになる()
+    {
+        Assert.Equal("zh-HK", LanguageService.Resolve(AppLanguage.Cantonese, StartupEnUs).Name);
+    }
+
+    [Fact]
     public void Autoは起動時の表示言語へ戻る()
     {
         // 退行防止: 当初は InstalledUICulture (OS のインストール言語) を返していたため、
@@ -48,6 +66,9 @@ public class LanguageServiceTests
     [Theory]
     [InlineData(AppLanguage.English)]
     [InlineData(AppLanguage.Japanese)]
+    [InlineData(AppLanguage.ChineseSimplified)]
+    [InlineData(AppLanguage.ChineseTraditional)]
+    [InlineData(AppLanguage.Cantonese)]
     public void 明示指定は起動時カルチャに影響されない(AppLanguage language)
     {
         // Auto 以外は起動時カルチャが何であっても同じ結果になる

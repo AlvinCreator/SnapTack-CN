@@ -180,6 +180,18 @@ Check the permissions and free space of the destination.</value>
     <value>日本語</value>
     <comment>言語名は自言語表記のままにするため翻訳しない</comment>
   </data>
+  <data name="LanguageChineseSimplifiedText" xml:space="preserve">
+    <value>简体中文</value>
+    <comment>言語名は自言語表記のままにするため翻訳しない</comment>
+  </data>
+  <data name="LanguageChineseTraditionalText" xml:space="preserve">
+    <value>繁體中文</value>
+    <comment>言語名は自言語表記のままにするため翻訳しない</comment>
+  </data>
+  <data name="LanguageCantoneseText" xml:space="preserve">
+    <value>粤语</value>
+    <comment>言語名は自言語表記のままにするため翻訳しない</comment>
+  </data>
   <data name="ScrapListHotkeyLabelText" xml:space="preserve">
     <value>Scrap list hotkey</value>
   </data>
