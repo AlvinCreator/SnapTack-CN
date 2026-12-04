@@ -598,7 +598,7 @@ public partial class ScrapWindow : Window, IScrapView
             // ダブルクリックでサイコロ化 ⇔ 元に戻す。
             // 移動開始前に押下位置をクリアし、後続の Up が誤ってドラッグ扱いされないようにする
             _leftButtonDownDip = null;
-            ToggleDice();
+            ToggleDice(e.GetPosition(this));
             return;
         }
         // まだ移動しない。しきい値を超えたら OnMouseMove で DragMove を開始する
@@ -656,22 +656,37 @@ public partial class ScrapWindow : Window, IScrapView
         _leftButtonDownDip = null;
     }
 
-    /// <summary>サイコロ (48×48 DIP タイル) ⇔ 元サイズをトグルする (SPEC-v1.x 2.3)。</summary>
-    private void ToggleDice()
+    /// <summary>
+    /// サイコロ (48×48 DIP タイル) ⇔ 元サイズをトグルする (SPEC-v1.x 2.3)。
+    /// ダブルクリック時は <paramref name="mousePositionDip"/> にマウス位置 (DIP) を渡し、
+    /// 縮小・復元のいずれでもマウスがウィンドウの中心に来るよう配置する。
+    /// 復元時も中心配置にしないと左上がタイルの左上に固定され、マウスが左上へ寄り、
+    /// 繰り返すたびに徐々に左上へずれていくため。
+    /// </summary>
+    private void ToggleDice(Point? mousePositionDip = null)
     {
         if (_isTrimming)
         {
             return; // トリムモード中はサイコロ化を受け付けない (SPEC-v1.7 2.4)
         }
+        // マウスの物理スクリーン座標は「サイズ変更前の描画変換」で求める必要があるため、
+        // Width/Height を触る前に評価しておく (レイアウトは非同期なので直後だと古い値だが、
+        // 保険のため先に計算する)
+        Point? mouseScreen = mousePositionDip is { } mp ? PointToScreen(mp) : null;
+
         _isDice = !_isDice;
         if (_isDice)
         {
-            // 左上位置は維持したままタイル化する
             _dipSizeBeforeDice = new Size(Width, Height);
             ScrapImage.Visibility = Visibility.Collapsed;
             DiceThumb.Visibility = Visibility.Visible;
             Width = DiceSizeDip;
             Height = DiceSizeDip;
+
+            if (mouseScreen is { } ms)
+            {
+                CenterWindowOnScreenPoint(ms, DiceSizeDip, DiceSizeDip);
+            }
         }
         else
         {
@@ -680,13 +695,47 @@ public partial class ScrapWindow : Window, IScrapView
             // サイコロ化直前の DIP サイズへ戻す
             Width = _dipSizeBeforeDice.Width;
             Height = _dipSizeBeforeDice.Height;
-            ClampIntoCurrentMonitor();
+
+            if (mouseScreen is { } ms)
+            {
+                CenterWindowOnScreenPoint(ms, _dipSizeBeforeDice.Width, _dipSizeBeforeDice.Height);
+            }
+            else
+            {
+                ClampIntoCurrentMonitor();
+            }
         }
         if (_diceMenuItem is not null)
         {
             _diceMenuItem.Header = _isDice ? Strings.MenuRestoreText : Strings.MenuDiceText;
         }
         UpdateEditMenuState(); // サイコロ中は編集メニューを淡色にする (SPEC-v1.7 2.10)
+    }
+
+    /// <summary>
+    /// 指定した物理スクリーン座標がウィンドウの中心に来るよう、物理pxで配置する。
+    /// サイズは DIP で受け取り物理pxへ変換し、表示中モニタ内にクランプする。
+    /// </summary>
+    private void CenterWindowOnScreenPoint(Point screenPointPhysical, double widthDip, double heightDip)
+    {
+        var hwnd = new WindowInteropHelper(this).Handle;
+        if (hwnd == IntPtr.Zero)
+        {
+            return;
+        }
+        var dpi = VisualTreeHelper.GetDpi(this);
+        int widthPhysical = (int)Math.Round(widthDip * dpi.DpiScaleX);
+        int heightPhysical = (int)Math.Round(heightDip * dpi.DpiScaleY);
+        int newX = (int)Math.Round(screenPointPhysical.X) - widthPhysical / 2;
+        int newY = (int)Math.Round(screenPointPhysical.Y) - heightPhysical / 2;
+
+        // SetWindowPos 直後は WPF の Left/Top が古いことがあるため、クランプも物理pxで行う
+        var bounds = System.Windows.Forms.Screen.FromHandle(hwnd).Bounds;
+        newX = Math.Max(bounds.Left, Math.Min(newX, bounds.Right - widthPhysical));
+        newY = Math.Max(bounds.Top, Math.Min(newY, bounds.Bottom - heightPhysical));
+
+        User32.SetWindowPos(hwnd, IntPtr.Zero, newX, newY, widthPhysical, heightPhysical,
+            User32.SWP_NOZORDER | User32.SWP_NOACTIVATE);
     }
 
     /// <summary>付箋が画面外へはみ出す場合、表示中のモニタ内に収まるよう位置をクランプする (SPEC-v1.x 2.3)。</summary>
